@@ -10,9 +10,6 @@ export default function Projects() {
           <div key={p.title} className="border-l-2 border-[#00FF41]/40 pl-3">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <span className="font-bold">{p.title}</span>
-              <span className="rounded-sm border border-[#27c93f]/40 px-1 py-0.5 text-[0.68em] text-[#27c93f]">
-                BUILD: SUCCESS
-              </span>
               <a
                 href={p.url}
                 target="_blank"

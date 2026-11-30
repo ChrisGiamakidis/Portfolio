@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const ROWS = 20;
 const COLS = 18;
@@ -13,6 +13,16 @@ export default function BinaryImage({ src, alt, caption = "~/avatar.jpg" }) {
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const animationComplete = useRef(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
 
   useEffect(() => {
     const img = new Image();
@@ -22,13 +32,19 @@ export default function BinaryImage({ src, alt, caption = "~/avatar.jpg" }) {
   }, [src]);
 
   useEffect(() => {
-    if (!loaded || progress >= 1) return;
+    if (!loaded || reducedMotion || progress >= 1) return;
     const t = setInterval(() => setBits(randomBits()), 85);
     return () => clearInterval(t);
-  }, [loaded, progress]);
+  }, [loaded, progress, reducedMotion]);
 
   useEffect(() => {
     if (!loaded) return;
+    if (reducedMotion) {
+      animationComplete.current = true;
+      setProgress(1);
+      return;
+    }
+    if (animationComplete.current) return;
     let raf;
     const start = performance.now();
     const dur = 1700;
@@ -36,10 +52,11 @@ export default function BinaryImage({ src, alt, caption = "~/avatar.jpg" }) {
       const p = Math.min(1, (now - start) / dur);
       setProgress(p);
       if (p < 1) raf = requestAnimationFrame(tick);
+      else animationComplete.current = true;
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [loaded]);
+  }, [loaded, reducedMotion]);
 
   const reveal = progress * 100;
 

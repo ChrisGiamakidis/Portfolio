@@ -13,12 +13,18 @@ import NotFound from "./components/Menu/NotFound.jsx";
 import { COMMAND_LIST } from "./data";
 
 const BOOT = [
-  "[ OK ] Initializing kernel modules...",
-  "[ OK ] Loading stack: React, Python, R, Next.js",
-  "[ OK ] Mounting /home/christos/projects",
-  "[ OK ] Network online: Thessaloniki, GR",
-  "GiamakidisOS v1.0.0 login: guest",
-  'Welcome. Type "help" to list commands.',
+  <h1 className="text-xl font-bold leading-tight text-[#00F0FF] sm:text-2xl">
+    Christos Giamakidis Kiosses
+  </h1>,
+  <p className="text-[#27c93f]">
+    IT Specialist · Applied Informatics graduate · Thessaloniki, Greece
+  </p>,
+  <p className="max-w-3xl text-[#6b7a6f]">
+    Welcome to my interactive portfolio. Explore my projects, skills, experience and many more things about me, through the terminal.
+  </p>,
+  <p className="mt-2">
+    Type <span className="font-bold text-[#00F0FF]">help</span> to get started.
+  </p>,
 ];
 
 const NAMES = COMMAND_LIST.map(([c]) => c);
@@ -40,7 +46,6 @@ export default function Terminal() {
   const [history, setHistory] = useState([]);
   const [hIdx, setHIdx] = useState(-1);
   const [flicker, setFlicker] = useState(false);
-  const inputRef = useRef(null);
   const endRef = useRef(null);
   const idRef = useRef(0);
 
@@ -50,9 +55,10 @@ export default function Terminal() {
   useEffect(() => {
     let i = 0;
     const t = setInterval(() => {
+      const node = BOOT[i];
       setLines((l) => [
         ...l,
-        { id: idRef.current++, kind: "boot", node: BOOT[i] },
+        { id: idRef.current++, kind: "boot", node },
       ]);
       i++;
       if (i >= BOOT.length) {
@@ -64,14 +70,18 @@ export default function Terminal() {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-    if (booted) inputRef.current?.focus();
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    endRef.current?.scrollIntoView({ behavior, block: "end" });
   }, [lines, booted]);
 
   const run = (raw) => {
     const cmd = raw.trim().toLowerCase();
-    setFlicker(true);
-    setTimeout(() => setFlicker(false), 180);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFlicker(true);
+      setTimeout(() => setFlicker(false), 180);
+    }
     push(
       <span>
         <Prompt /> {raw}
@@ -129,9 +139,9 @@ export default function Terminal() {
         setHIdx(n);
         setValue(history[n]);
       }
-    } else if (e.key === "Tab") {
+    } else if (e.key === "Tab" && suggestion) {
       e.preventDefault();
-      if (suggestion) setValue(suggestion);
+      setValue(suggestion);
     }
   };
 
@@ -140,14 +150,8 @@ export default function Terminal() {
     ? NAMES.find((n) => n.startsWith(typed) && n !== typed)
     : null;
 
-  const onShellClick = (e) => {
-    if (e.target.closest("a, button, input")) return;
-    inputRef.current?.focus();
-  };
-
   return (
     <div
-      onClick={onShellClick}
       className="relative flex h-[100dvh] flex-col items-center bg-[#050505] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] text-[14.5px] leading-[1.6] text-[#00FF41] sm:p-6 sm:text-[16px]"
       style={{
         fontFamily:
@@ -163,6 +167,12 @@ export default function Terminal() {
         @keyframes lineIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
         .cursor{animation:blink 1s steps(1) infinite}
         .line-in{animation:lineIn .18s ease-out}
+        .terminal-glow{animation:heartbeat 5s ease-in-out infinite}
+        :focus-visible{outline:2px solid #00F0FF;outline-offset:3px}
+        .terminal-command:focus-visible{outline:none}
+        @media (prefers-reduced-motion: reduce){
+          .cursor,.line-in,.terminal-glow{animation:none!important}
+        }
         .term-scroll{scrollbar-width:thin;scrollbar-color:#00ff41 #0b0f0b}
         .term-scroll::-webkit-scrollbar{width:8px}
         .term-scroll::-webkit-scrollbar-track{background:#0b0f0b}
@@ -171,11 +181,10 @@ export default function Terminal() {
       `}</style>
 
       <div
-        className="pointer-events-none fixed inset-0"
+        className="terminal-glow pointer-events-none fixed inset-0"
         style={{
           background:
             "radial-gradient(ellipse at 50% 40%, #00FF41 0%, transparent 70%)",
-          animation: "heartbeat 5s ease-in-out infinite",
         }}
       />
       <div
@@ -202,7 +211,13 @@ export default function Terminal() {
         </div>
 
         {/* output */}
-        <div className="term-scroll flex-1 overflow-y-auto overscroll-contain px-3 py-2.5 sm:px-5 sm:py-4">
+        <div
+          className="term-scroll flex-1 overflow-y-auto overscroll-contain px-3 py-2.5 sm:px-5 sm:py-4"
+          role="log"
+          aria-label="Terminal output"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
           {lines.map((l) => (
             <div key={l.id} className="line-in mb-1.5">
               {l.kind === "boot" && typeof l.node === "string" ? (
@@ -238,18 +253,16 @@ export default function Terminal() {
                 )}
                 <span className="cursor ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.18em] bg-[#00FF41] align-baseline" />
                 <input
-                  ref={inputRef}
                   value={value}
                   onChange={(e) => setValue(e.target.value)}
                   onKeyDown={onKey}
-                  autoFocus
                   spellCheck={false}
                   autoCapitalize="off"
                   autoComplete="off"
                   autoCorrect="off"
                   enterKeyHint="send"
                   aria-label="terminal command input"
-                  className="absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none"
+                  className="terminal-command absolute inset-0 h-full w-full cursor-text bg-transparent text-transparent caret-transparent outline-none"
                   style={{ fontSize: 16 }}
                 />
               </span>
