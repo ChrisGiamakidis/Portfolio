@@ -3,3 +3,32 @@
 @tailwind utilities;
 
 html, body, #root { height: 100%; margin: 0; background: #050505; }
+
+.terminal {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-shadow: 0 0 6px rgba(0,255,65,0.3);
+}
+.terminal[data-flicker] { text-shadow: 1.5px 0 #ff00aa, -1.5px 0 #00f0ff; }
+.terminal-glow { background: radial-gradient(ellipse at 50% 40%, #00FF41 0%, transparent 70%); }
+.terminal-scanlines { background: repeating-linear-gradient(0deg, rgba(255,255,255,0.028) 0 1px, transparent 1px 3px); }
+.terminal-command { font-size: 16px; }
+@keyframes blink{50%{opacity:0}}
+@keyframes heartbeat{0%,100%{opacity:.05}50%{opacity:.13}}
+@keyframes lineIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
+.cursor { visibility: hidden; }
+.terminal-input:focus-within .cursor {
+  visibility: visible;
+  animation: blink 1s steps(1) infinite;
+}
+.line-in{animation:lineIn .18s ease-out}
+.terminal-glow{animation:heartbeat 5s ease-in-out infinite}
+:focus-visible{outline:2px solid #00F0FF;outline-offset:3px}
+.terminal-command:focus-visible{outline:none}
+@media (prefers-reduced-motion: reduce){
+  .terminal-input:focus-within .cursor,.line-in,.terminal-glow{animation:none!important}
+}
+.term-scroll{scrollbar-width:thin;scrollbar-color:#00ff41 #0b0f0b}
+.term-scroll::-webkit-scrollbar{width:8px}
+.term-scroll::-webkit-scrollbar-track{background:#0b0f0b}
+.term-scroll::-webkit-scrollbar-thumb{background:#1f7a34;border-radius:0}
+.term-scroll::-webkit-scrollbar-thumb:hover{background:#00ff41}

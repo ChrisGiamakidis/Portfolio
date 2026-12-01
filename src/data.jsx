@@ -1,4 +1,21 @@
 export const PROFILE_PHOTO = `${import.meta.env.BASE_URL}profile.jpg`;
+export const CV_PDF = `${import.meta.env.BASE_URL}cv.pdf`;
+
+export const BOOT = [
+  <h1 className="text-xl font-bold leading-tight text-[#00F0FF] sm:text-2xl">
+    Christos Giamakidis Kiosses
+  </h1>,
+  <p className="text-[#27c93f]">
+    IT Specialist · Applied Informatics graduate · Thessaloniki, Greece
+  </p>,
+  <p className="max-w-3xl text-[#6b7a6f]">
+    Welcome to my interactive portfolio. Explore my projects, skills, experience
+    and many more things about me, through the terminal.
+  </p>,
+  <p className="mt-2">
+    Type <span className="font-bold text-[#00F0FF]">help</span> to get started.
+  </p>,
+];
 
 export const COMMAND_LIST = [
   ["about", "who I am"],
@@ -9,6 +26,7 @@ export const COMMAND_LIST = [
   ["languages", "spoken languages"],
   ["extras", "beyond the keyboard"],
   ["contact", "reach me & links"],
+  ["cv", "download my CV (PDF)"],
   ["help", "list commands"],
   ["clear", "clean the screen"],
 ];
@@ -151,7 +169,6 @@ export const schools = [
 
 export const contacts = [
   { label: "location", value: "Thessaloniki, Greece" },
-  { label: "phone", value: "(+30)6907360095", href: "tel:+306907360095" },
   {
     label: "email",
     value: "xgiamakidis@yahoo.gr",
