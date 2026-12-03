@@ -25,8 +25,8 @@ export default function Contact() {
       </div>
       <div className="mt-2">
         <ColoredText variant="gray">
-          Open to opportunities in IT infrastructure, systems and software
-          development.
+          Open to opportunities in data field, IT infrastructure, systems and
+          full-stack web development.
         </ColoredText>
       </div>
     </Section>

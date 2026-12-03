@@ -1,10 +1,28 @@
 import useTerminal from "../../hooks/useTerminal.jsx";
 import { CVLink, Prompt, TerminalLine } from "./TerminalContent.jsx";
 
-const QUICK_COMMANDS = ["about", "skills", "projects", "experience", "contact", "help"];
+const QUICK_COMMANDS = [
+  "about",
+  "skills",
+  "projects",
+  "experience",
+  "contact",
+  "help",
+];
 
 export default function Terminal() {
-  const { lines, booted, value, setValue, suggestion, flicker, endRef, run, submit, onKey } = useTerminal();
+  const {
+    lines,
+    booted,
+    value,
+    setValue,
+    suggestion,
+    flicker,
+    endRef,
+    run,
+    submit,
+    onKey,
+  } = useTerminal();
 
   return (
     <div
@@ -24,13 +42,11 @@ export default function Terminal() {
             guest@giamakidis
             <span className="hidden sm:inline">: ~/portfolio-bash</span>
           </span>
-          <CVLink
-            className="ml-auto shrink-0 rounded-sm border border-[#00F0FF]/50 px-2 py-1 text-[10px] text-[#00F0FF] transition-colors hover:bg-[#00F0FF] hover:text-[#050505] sm:text-xs"
-          >
+          <CVLink className="ml-auto shrink-0 rounded-sm border border-[#00F0FF]/50 px-2 py-1 text-[10px] text-[#00F0FF] transition-colors hover:bg-[#00F0FF] hover:text-[#050505] sm:text-xs">
             Download CV
           </CVLink>
           <span className="ml-2 hidden shrink-0 text-[10px] text-[#6b7a6f] sm:block">
-            UTF-8 · 80×24
+            UTF-8 · 80x24
           </span>
         </div>
 
@@ -64,7 +80,10 @@ export default function Terminal() {
                     {suggestion.slice(value.length)}
                   </span>
                 )}
-                <span aria-hidden="true" className="cursor ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.18em] bg-[#00FF41] align-baseline" />
+                <span
+                  aria-hidden="true"
+                  className="cursor ml-px inline-block h-[1.05em] w-[0.55em] translate-y-[0.18em] bg-[#00FF41] align-baseline"
+                />
                 <input
                   value={value}
                   onChange={(e) => setValue(e.target.value)}

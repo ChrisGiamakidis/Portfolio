@@ -1,13 +1,17 @@
+export const PROFILE = {
+  name: "Christos Giamakidis Kiosses",
+  tagline:
+    "IT Specialist · Applied Informatics graduate · Thessaloniki, Greece",
+};
+
 export const PROFILE_PHOTO = `${import.meta.env.BASE_URL}profile.jpg`;
 export const CV_PDF = `${import.meta.env.BASE_URL}cv.pdf`;
 
 export const BOOT = [
   <h1 className="text-xl font-bold leading-tight text-[#00F0FF] sm:text-2xl">
-    Christos Giamakidis Kiosses
+    {PROFILE.name}
   </h1>,
-  <p className="text-[#27c93f]">
-    IT Specialist · Applied Informatics graduate · Thessaloniki, Greece
-  </p>,
+  <p className="text-[#27c93f]">{PROFILE.tagline}</p>,
   <p className="max-w-3xl text-[#6b7a6f]">
     Welcome to my interactive portfolio. Explore my projects, skills, experience
     and many more things about me, through the terminal.
@@ -152,6 +156,7 @@ export const schools = [
     act: [
       "Active member of the University Cyber Security Club",
       "Completed specialized University Library seminars on academic research methodologies and information literacy",
+      "Finalist of the 22nd Regeneration General Cycle",
     ],
   },
   {
@@ -184,4 +189,11 @@ export const contacts = [
     value: "linkedin.com/in/christos-giamakidis-kiosses",
     href: "https://www.linkedin.com/in/christos-giamakidis-kiosses/",
   },
+];
+
+export const extras = [
+  "Completed mandatory Military Service in the Hellenic Armed Forces",
+  "Holder of a Category B Driving License",
+  "Multiple Gold Medal Winner in Regional Chess Tournaments",
+  "Competitive Volleyball Player",
 ];

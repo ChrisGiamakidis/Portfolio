@@ -1,17 +1,17 @@
 import { useEffect, useRef, useState } from "react";
-import Help from "../components/Menu/Help.jsx";
 import About from "../components/Menu/About.jsx";
-import Skills from "../components/Menu/Skills.jsx";
-import Projects from "../components/Menu/Projects.jsx";
-import Experience from "../components/Menu/Experience.jsx";
-import Education from "../components/Menu/Education.jsx";
-import Languages from "../components/Menu/Languages.jsx";
 import Contact from "../components/Menu/Contact.jsx";
+import Education from "../components/Menu/Education.jsx";
+import Experience from "../components/Menu/Experience.jsx";
 import Extras from "../components/Menu/Extras.jsx";
+import Help from "../components/Menu/Help.jsx";
+import Languages from "../components/Menu/Languages.jsx";
 import NotFound from "../components/Menu/NotFound.jsx";
+import Projects from "../components/Menu/Projects.jsx";
+import Skills from "../components/Menu/Skills.jsx";
 
-import { COMMAND_LIST, BOOT } from "../data.jsx";
-import { Prompt, CVLink } from "../components/Terminal/TerminalContent.jsx";
+import { CVLink, Prompt } from "../components/Terminal/TerminalContent.jsx";
+import { BOOT, COMMAND_LIST } from "../data.jsx";
 
 const MAX_OUTPUT_LINES = 200;
 const MAX_HISTORY_ENTRIES = 100;
@@ -25,7 +25,7 @@ const COMMAND_VIEWS = new Map([
   ["education", Education],
   ["languages", Languages],
   ["extras", Extras],
-  ["contact", Contact]
+  ["contact", Contact],
 ]);
 
 export default function useTerminal() {
@@ -61,7 +61,8 @@ export default function useTerminal() {
   }, []);
 
   useEffect(() => {
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
       ? "auto"
       : "smooth";
     endRef.current?.scrollIntoView({ behavior, block: "end" });
@@ -131,5 +132,16 @@ export default function useTerminal() {
     ? NAMES.find((n) => n.startsWith(typed) && n !== typed)
     : null;
 
-  return { lines, booted, value, setValue, suggestion, flicker, endRef, run, submit, onKey };
+  return {
+    lines,
+    booted,
+    value,
+    setValue,
+    suggestion,
+    flicker,
+    endRef,
+    run,
+    submit,
+    onKey,
+  };
 }
