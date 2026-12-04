@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import useTerminal from "../../hooks/useTerminal.jsx";
 import TerminalHeader from "./TerminalHeader.jsx";
 import TerminalOutput from "./TerminalOutput.jsx";
@@ -23,6 +24,7 @@ export default function Terminal() {
         </div>
       </div>
       <Analytics />
+      <SpeedInsights />
     </>
   );
 }
