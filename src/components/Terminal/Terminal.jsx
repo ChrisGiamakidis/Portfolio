@@ -1,4 +1,4 @@
-import { Analytics } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/react";
 import useTerminal from "../../hooks/useTerminal.jsx";
 import TerminalHeader from "./TerminalHeader.jsx";
 import TerminalOutput from "./TerminalOutput.jsx";
