@@ -12,7 +12,7 @@ export const BOOT = [
     {PROFILE.name}
   </h1>,
   <p className="text-[#27c93f]">{PROFILE.tagline}</p>,
-  <p className="max-w-3xl text-[#6b7a6f]">
+  <p className="max-w-3xl text-[#8b9b8f]">
     Welcome to my interactive portfolio. Explore my projects, skills, experience
     and many more things about me, through the terminal.
   </p>,

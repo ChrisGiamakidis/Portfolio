@@ -13,7 +13,7 @@ export default function Skills() {
             <div className="flex items-center gap-2 text-[0.78em] uppercase tracking-wider text-[#00F0FF]">
               <span className="truncate">{g.label}</span>
               <span className="h-px flex-1 bg-[#00FF41]/20" />
-              <span className="text-[#6b7a6f]">{g.items.length}</span>
+              <span className="text-[#8b9b8f]">{g.items.length}</span>
             </div>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {g.items.map((s) => (

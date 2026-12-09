@@ -105,12 +105,12 @@ export default function BinaryImage({ src, alt, caption = "~/avatar.jpg" }) {
         <span className="pointer-events-none absolute left-1 top-1 h-2 w-2 border-l border-t border-[#00FF41]" />
         <span className="pointer-events-none absolute bottom-1 right-1 h-2 w-2 border-b border-r border-[#00FF41]" />
         {!loaded && (
-          <span className="absolute bottom-1 left-1 bg-[#050505] px-1 text-[8px] text-[#6b7a6f]">
+          <span className="absolute bottom-1 left-1 bg-[#050505] px-1 text-[8px] text-[#8b9b8f]">
             decoding...
           </span>
         )}
       </div>
-      <figcaption className="flex items-center justify-between border-t border-[#00FF41]/20 bg-[#080b08] px-1.5 py-0.5 text-[8px] text-[#6b7a6f]">
+      <figcaption className="flex items-center justify-between border-t border-[#00FF41]/20 bg-[#080b08] px-1.5 py-0.5 text-[8px] text-[#8b9b8f]">
         <span className="truncate">{caption}</span>
         <span className="text-[#00FF41]">{Math.round(progress * 100)}%</span>
       </figcaption>

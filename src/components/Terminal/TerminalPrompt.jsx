@@ -12,6 +12,7 @@ const QUICK_COMMANDS = [
 export default function TerminalPrompt({
   value,
   setValue,
+  activeCommand,
   suggestion,
   run,
   submit,
@@ -55,12 +56,16 @@ export default function TerminalPrompt({
             key={q}
             type="button"
             onClick={() => run(q)}
-            className="shrink-0 rounded-sm border border-[#00FF41]/25 px-1.5 py-0.5 text-[11px] text-[#00FF41]/80 transition-colors hover:border-[#00FF41] hover:bg-[#00FF41] hover:text-[#050505]"
+            className={`shrink-0 rounded-sm border px-1.5 py-0.5 text-[11px] transition-colors ${
+              activeCommand === q
+                ? "border-[#00FF41] bg-[#00FF41] text-[#050505]"
+                : "border-[#00FF41]/25 text-[#00FF41]/80 hover:border-[#00FF41] hover:bg-[#00FF41] hover:text-[#050505]"
+            }`}
           >
             {q}
           </button>
         ))}
-        <span className="ml-auto hidden text-[11px] text-[#6b7a6f] sm:block">
+        <span className="ml-auto hidden text-[11px] text-[#8b9b8f] sm:block">
           tab = complete · ↑↓ = history
         </span>
       </div>

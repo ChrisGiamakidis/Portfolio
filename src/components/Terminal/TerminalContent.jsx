@@ -5,9 +5,9 @@ const CV_FILENAME = "Christos-Giamakidis-Kiosses-CV.pdf";
 export const Prompt = () => (
   <>
     <span className="text-[#27c93f]">guest</span>
-    <span className="text-[#6b7a6f]">@</span>
+    <span className="text-[#8b9b8f]">@</span>
     <span className="text-[#00F0FF]">giamakidis</span>
-    <span className="text-[#6b7a6f]">:~$</span>
+    <span className="text-[#8b9b8f]">:~$</span>
   </>
 );
 
@@ -26,7 +26,7 @@ export function TerminalLine({ line }) {
   return (
     <span>
       <span className="text-[#27c93f]">[ OK ]</span>
-      <span className="text-[#6b7a6f]">{node.slice(6)}</span>
+      <span className="text-[#8b9b8f]">{node.slice(6)}</span>
     </span>
   );
 }

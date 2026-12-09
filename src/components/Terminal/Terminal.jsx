@@ -10,7 +10,7 @@ export default function Terminal() {
 
   return (
     <>
-      <div
+      <main
         className="terminal relative flex h-[100dvh] flex-col items-center bg-[#050505] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-[max(0.5rem,env(safe-area-inset-top))] text-[14.5px] leading-[1.6] text-[#00FF41] sm:p-6 sm:text-[16px]"
         data-flicker={flicker || undefined}
       >
@@ -22,7 +22,7 @@ export default function Terminal() {
           <TerminalOutput lines={lines} endRef={endRef} />
           {booted && <TerminalPrompt {...promptProps} />}
         </div>
-      </div>
+      </main>
       <Analytics />
       <SpeedInsights />
     </>

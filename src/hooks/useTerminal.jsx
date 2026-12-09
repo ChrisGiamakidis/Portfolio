@@ -32,6 +32,7 @@ export default function useTerminal() {
   const [lines, setLines] = useState([]);
   const [booted, setBooted] = useState(false);
   const [value, setValue] = useState("");
+  const [activeCommand, setActiveCommand] = useState(null);
   const [history, setHistory] = useState([]);
   const [hIdx, setHIdx] = useState(-1);
   const [flicker, setFlicker] = useState(false);
@@ -70,6 +71,7 @@ export default function useTerminal() {
 
   const run = (raw) => {
     const cmd = raw.trim().toLowerCase();
+    setActiveCommand(cmd);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setFlicker(true);
       clearTimeout(flickerTimer.current);
@@ -137,6 +139,7 @@ export default function useTerminal() {
     booted,
     value,
     setValue,
+    activeCommand,
     suggestion,
     flicker,
     endRef,
